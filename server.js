@@ -29,8 +29,10 @@ function serveFile(filePath, res) {
 
 const server = http.createServer((req, res) => {
   let filePath = '.' + req.url.split('?')[0];
-  if (filePath === './') filePath = './pages/index/index.wxml';
-  if (!fs.existsSync(filePath)) {
+  if (filePath === './') filePath = './index.html';
+  // prevent directory traversal
+  filePath = path.normalize(filePath);
+  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404);
     res.end('Not found');
     return;
