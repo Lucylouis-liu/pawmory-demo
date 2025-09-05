@@ -1,0 +1,30 @@
+<view class="home-page">
+  <view class="hero-banner">
+    <view class="hero-overlay">
+      <text class="hero-title">宠物花园</text>
+      <text class="hero-subtitle">陪伴每一刻</text>
+    </view>
+  </view>
+
+  <scroll-view class="shortcut-strip" scroll-x="true" enable-flex="true" show-scrollbar="false">
+    <view class="shortcut-list">
+      <view wx:for="{{shortcuts}}" wx:key="id" class="shortcut-chip" bindtap="onTapShortcut" data-code="{{item.code}}">
+        <text class="shortcut-text">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="card-section">
+    <view wx:for="{{visibleCards}}" wx:key="id" class="action-card" bindtap="onTapCard" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-tag">{{item.tag}}</text>
+      </view>
+      <text class="card-desc">{{item.desc}}</text>
+      <text class="card-link">{{item.subtitle}}</text>
+    </view>
+
+    <view class="load-tip" wx:if="{{!hasMore && loadedOnce}}">没有更多了</view>
+    <view class="load-tip" wx:if="{{loading}}">加载中...</view>
+  </view>
+</view>
