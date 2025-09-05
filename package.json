@@ -1,0 +1,9 @@
+{
+  "name": "pawmory-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "npm install",
+    "dev": "node server.js"
+  }
+}
